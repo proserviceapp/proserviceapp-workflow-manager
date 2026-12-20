@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn2:definitions xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                   xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                   xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                   xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                   xmlns:drools="http://www.jboss.org/drools">
+  <bpmn2:itemDefinition id="_nameItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_greetingItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__greet_ParameterInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__greet_ResultOutputXItem" structureRef="String"/>
+  <bpmn2:interface id="_greet_ServiceInterface" name="com.proserviceapp.workflowmanager.service.workflow.SampleV1Service" implementationRef="com.proserviceapp.workflowmanager.service.workflow.SampleV1Service">
+    <bpmn2:operation id="_greet_ServiceOperation" name="greet" implementationRef="greet"/>
+  </bpmn2:interface>
+  <bpmn2:process id="samplev1" drools:packageName="com.proserviceapp.workflowmanager" drools:version="1.0" name="samplev1" isExecutable="true">
+    <bpmn2:property id="name" itemSubjectRef="_nameItem" name="name"/>
+    <bpmn2:property id="greeting" itemSubjectRef="_greetingItem" name="greeting"/>
+    <bpmn2:startEvent id="_start" name="Start">
+      <bpmn2:outgoing>_flow1</bpmn2:outgoing>
+    </bpmn2:startEvent>
+    <bpmn2:sequenceFlow id="_flow1" sourceRef="_start" targetRef="_greet"/>
+    <bpmn2:serviceTask id="_greet" drools:serviceimplementation="Java" drools:serviceinterface="com.proserviceapp.workflowmanager.service.workflow.SampleV1Service" drools:serviceoperation="greet" name="Greet" implementation="Java" operationRef="_greet_ServiceOperation">
+      <bpmn2:incoming>_flow1</bpmn2:incoming>
+      <bpmn2:outgoing>_flow2</bpmn2:outgoing>
+      <bpmn2:ioSpecification>
+        <bpmn2:dataInput id="_greet_ParameterInputX" drools:dtype="String" itemSubjectRef="__greet_ParameterInputXItem" name="Parameter"/>
+        <bpmn2:dataOutput id="_greet_ResultOutputX" drools:dtype="String" itemSubjectRef="__greet_ResultOutputXItem" name="Result"/>
+        <bpmn2:inputSet>
+          <bpmn2:dataInputRefs>_greet_ParameterInputX</bpmn2:dataInputRefs>
+        </bpmn2:inputSet>
+        <bpmn2:outputSet>
+          <bpmn2:dataOutputRefs>_greet_ResultOutputX</bpmn2:dataOutputRefs>
+        </bpmn2:outputSet>
+      </bpmn2:ioSpecification>
+      <bpmn2:dataInputAssociation>
+        <bpmn2:sourceRef>name</bpmn2:sourceRef>
+        <bpmn2:targetRef>_greet_ParameterInputX</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataOutputAssociation>
+        <bpmn2:sourceRef>_greet_ResultOutputX</bpmn2:sourceRef>
+        <bpmn2:targetRef>greeting</bpmn2:targetRef>
+      </bpmn2:dataOutputAssociation>
+    </bpmn2:serviceTask>
+    <bpmn2:sequenceFlow id="_flow2" sourceRef="_greet" targetRef="_end"/>
+    <bpmn2:endEvent id="_end" name="End">
+      <bpmn2:incoming>_flow2</bpmn2:incoming>
+    </bpmn2:endEvent>
+  </bpmn2:process>
+  <bpmndi:BPMNDiagram id="_diagram">
+    <bpmndi:BPMNPlane id="_plane" bpmnElement="samplev1">
+      <bpmndi:BPMNShape id="shape__start" bpmnElement="_start">
+        <dc:Bounds height="56" width="56" x="100" y="100"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__greet" bpmnElement="_greet">
+        <dc:Bounds height="102" width="154" x="236" y="77"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__end" bpmnElement="_end">
+        <dc:Bounds height="56" width="56" x="470" y="100"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge__flow1" bpmnElement="_flow1">
+        <di:waypoint x="156" y="128"/>
+        <di:waypoint x="236" y="128"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge__flow2" bpmnElement="_flow2">
+        <di:waypoint x="390" y="128"/>
+        <di:waypoint x="470" y="128"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn2:definitions>

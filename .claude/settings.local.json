@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:central.sonatype.com)",
+      "WebFetch(domain:kie.apache.org)",
+      "Bash(python3 -)",
+      "Bash(./mvnw -q -DskipTests clean package)",
+      "Bash(jar tf *)",
+      "Read(//tmp/**)",
+      "Bash(curl -sL https://api.github.com/repositories/174314296/git/trees/main?recursive=1 -o tree.json)",
+      "Bash(cd *)",
+      "Bash(cmd.exe /c \"echo JAVA_HOME=%JAVA_HOME% & where java & java -version\")"
+    ]
+  }
+}

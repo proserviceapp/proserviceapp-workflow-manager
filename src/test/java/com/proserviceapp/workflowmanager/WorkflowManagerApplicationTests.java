@@ -1,4 +1,4 @@
-package com.proserviceapp.workflow_manager;
+package com.proserviceapp.workflowmanager;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

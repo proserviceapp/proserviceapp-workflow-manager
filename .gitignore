@@ -1,8 +1,17 @@
-HELP.md
+
 target/
 .mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+
+#project custom
+/APP_BASE_DIR_IS_UNDEFINED
+/upload/
+/logs*
+/backup/
+!.mvn/wrapper/maven-wrapper.jar
+
+### Common ###
+.env
+### .gitignore
 
 ### STS ###
 .apt_generated
@@ -31,3 +40,4 @@ build/
 
 ### VS Code ###
 .vscode/
+.DS_Store

@@ -57,6 +57,50 @@
 			<version>${kogito.version}</version>
 		</dependency>
 		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-jdbc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.kie</groupId>
+			<artifactId>kie-addons-springboot-process-management</artifactId>
+			<version>${kogito.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.kie</groupId>
+			<artifactId>kie-addons-springboot-process-svg</artifactId>
+			<version>${kogito.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.kie</groupId>
+			<artifactId>kie-addons-springboot-source-files</artifactId>
+			<version>${kogito.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.kie</groupId>
+			<artifactId>kogito-addons-springboot-data-index-jpa</artifactId>
+			<version>${kogito.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.kie</groupId>
+			<artifactId>kogito-addons-springboot-embedded-jobs</artifactId>
+			<version>${kogito.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.kie</groupId>
+			<artifactId>kogito-addons-springboot-embedded-jobs-jpa</artifactId>
+			<version>${kogito.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.kie</groupId>
+			<artifactId>kogito-addons-springboot-data-audit-jpa</artifactId>
+			<version>${kogito.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.jbpm</groupId>
+			<artifactId>jbpm-addons-springboot-usertask-storage-jpa</artifactId>
+			<version>${kogito.version}</version>
+		</dependency>
+		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>

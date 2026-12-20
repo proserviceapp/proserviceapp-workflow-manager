@@ -1,0 +1,9 @@
+services:
+  management-console:
+    image: docker.io/apache/incubator-kie-kogito-management-console:10.2.0
+    ports:
+      - "8300:8080"
+  task-console:
+    image: docker.io/apache/incubator-kie-kogito-task-console:10.0.0
+    ports:
+      - "8400:8080"

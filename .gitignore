@@ -8,6 +8,7 @@ target/
 /logs*
 /backup/
 !.mvn/wrapper/maven-wrapper.jar
+*.log
 
 ### Common ###
 .env
@@ -44,5 +45,5 @@ build/
 
 .claude/
 
-.gitignore
+
 .gitattributes

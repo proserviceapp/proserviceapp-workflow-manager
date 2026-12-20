@@ -8,7 +8,7 @@
   <bpmn2:itemDefinition id="_greetingItem" structureRef="String"/>
   <bpmn2:itemDefinition id="__greet_ParameterInputXItem" structureRef="String"/>
   <bpmn2:itemDefinition id="__greet_ResultOutputXItem" structureRef="String"/>
-  <bpmn2:interface id="_greet_ServiceInterface" name="com.proserviceapp.workflowmanager.service.workflow.SampleV1Service" implementationRef="com.proserviceapp.workflowmanager.service.workflow.SampleV1Service">
+  <bpmn2:interface id="_greet_ServiceInterface" name="com.proserviceapp.workflowmanager.service.workflow.SampleV1WorkflowService" implementationRef="com.proserviceapp.workflowmanager.service.workflow.SampleV1WorkflowService">
     <bpmn2:operation id="_greet_ServiceOperation" name="greet" implementationRef="greet"/>
   </bpmn2:interface>
   <bpmn2:process id="samplev1" drools:packageName="com.proserviceapp.workflowmanager" drools:version="1.0" name="samplev1" isExecutable="true">
@@ -18,7 +18,7 @@
       <bpmn2:outgoing>_flow1</bpmn2:outgoing>
     </bpmn2:startEvent>
     <bpmn2:sequenceFlow id="_flow1" sourceRef="_start" targetRef="_greet"/>
-    <bpmn2:serviceTask id="_greet" drools:serviceimplementation="Java" drools:serviceinterface="com.proserviceapp.workflowmanager.service.workflow.SampleV1Service" drools:serviceoperation="greet" name="Greet" implementation="Java" operationRef="_greet_ServiceOperation">
+    <bpmn2:serviceTask id="_greet" drools:serviceimplementation="Java" drools:serviceinterface="com.proserviceapp.workflowmanager.service.workflow.SampleV1WorkflowService" drools:serviceoperation="greet" name="Greet" implementation="Java" operationRef="_greet_ServiceOperation">
       <bpmn2:incoming>_flow1</bpmn2:incoming>
       <bpmn2:outgoing>_flow2</bpmn2:outgoing>
       <bpmn2:ioSpecification>
